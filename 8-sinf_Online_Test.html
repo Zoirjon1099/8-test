@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Science Test</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#1d2433;--muted:#5b6475;--line:#d9deea;--accent:#2557d6;--accent-t:#fff;--ok:#1a7f45;--okbg:#e4f6ea;--bad:#b3261e;--badbg:#fdeceb;--part:#8a5a00;--partbg:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--text:#e8ecf5;--muted:#9aa4ba;--line:#2e3650;--accent:#6c93ff;--accent-t:#0d1430;--ok:#59d38a;--okbg:#14301f;--bad:#ff8a80;--badbg:#3a1a19;--part:#ffd36b;--partbg:#3a2f12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+input[type=text],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 16px}
+button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+.muted{color:var(--muted);font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+.q{font-size:18px;font-weight:600;margin:6px 0 14px}
+.hint{color:var(--muted);font-size:14px;margin:-6px 0 12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;margin-bottom:8px;padding:12px 14px}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.right .k{background:var(--ok);color:var(--accent-t);border-color:var(--ok)}
+.opt.wrong .k{background:var(--bad);color:var(--accent-t);border-color:var(--bad)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.fb{margin:12px 0 0;padding:10px 12px;border-radius:8px;font-weight:600}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.part{background:var(--partbg);color:var(--part)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.grid button{padding:6px 0;font-size:14px}
+.grid button.ok{background:var(--okbg);border-color:var(--ok)}
+.grid button.bad{background:var(--badbg);border-color:var(--bad)}
+.grid button.part{background:var(--partbg);border-color:var(--part)}
+.grid button.cur{outline:2px solid var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{padding:8px 12px;border-radius:99px}
+.slots{list-style:none;margin:8px 0 12px;padding:0}
+.slots li{display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:6px;padding:6px 10px;border:1px dashed var(--line);border-radius:8px}
+.slots li b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-t);display:grid;place-items:center;font-size:13px}
+.slots li.empty{color:var(--muted)}
+.slots li.empty b{background:var(--line);color:var(--muted)}
+.slots li.ok{border:1px solid var(--ok);background:var(--okbg)}
+.slots li.bad{border:1px solid var(--bad);background:var(--badbg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:8px}
+.pair.ok{border-color:var(--ok);background:var(--okbg)}.pair.bad{border-color:var(--bad);background:var(--badbg)}
+.pair small{grid-column:1/-1;color:var(--ok);font-weight:600}
+@media (max-width:520px){.pair{grid-template-columns:1fr}}
+.score{font-size:44px;font-weight:800;margin:0}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;justify-content:space-between}
+.rev span:last-child{flex:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Computer Science Foundation — 8-sinf test</h1>
+  <main id="app"></main>
+</div>
+<script>
+const PASS_SCORE = 60;
+const DATA = {"closed": [{"q": "Kompyuterning \"miyasi\" deb qaysi qurilma ataladi?", "opts": ["RAM", "Protsessor", "Monitor", "HDD"], "ans": 1, "ch": "I"}, {"q": "Kompyuter o'chirilganda ma'lumotlar yo'qoladigan xotira?", "opts": ["SSD", "HDD", "RAM", "Flesh xotira"], "ans": 2, "ch": "I"}, {"q": "Doimiy saqlash qurilmasi qaysi?", "opts": ["RAM", "HDD/SSD", "Protsessor", "Klaviatura"], "ans": 1, "ch": "I"}, {"q": "1 bayt nechta bitga teng?", "opts": ["4", "8", "10", "1024"], "ans": 1, "ch": "I"}, {"q": "1 KB necha baytga teng?", "opts": ["100", "1000", "1024", "8"], "ans": 2, "ch": "I"}, {"q": "Eng katta o'lchov birligi?", "opts": ["MB", "GB", "KB", "TB"], "ans": 3, "ch": "I"}, {"q": "Quyidagilardan chiqarish qurilmasi?", "opts": ["Sichqoncha", "Skaner", "Printer", "Klaviatura"], "ans": 2, "ch": "I"}, {"q": "Kiritish qurilmasi qaysi?", "opts": ["Monitor", "Kolonka", "Proyektor", "Skaner"], "ans": 3, "ch": "I"}, {"q": "Fayl kengaytmasi .docx qaysi turga kiradi?", "opts": ["Rasm", "Matn hujjati", "Audio", "Video"], "ans": 1, "ch": "I"}, {"q": "Fayl kengaytmasi .jpg qaysi turga kiradi?", "opts": ["Rasm", "Musiqa", "Dastur", "Arxiv"], "ans": 0, "ch": "I"}, {"q": "Nusxalash tezkor tugmasi?", "opts": ["Ctrl+X", "Ctrl+V", "Ctrl+C", "Ctrl+Z"], "ans": 2, "ch": "I"}, {"q": "Kesib olish (ko'chirish) tugmasi?", "opts": ["Ctrl+X", "Ctrl+C", "Ctrl+V", "Ctrl+A"], "ans": 0, "ch": "I"}, {"q": "Oxirgi amalni bekor qilish?", "opts": ["Ctrl+Y", "Ctrl+Z", "Ctrl+S", "Ctrl+P"], "ans": 1, "ch": "I"}, {"q": "Fayl nomini o'zgartirish tugmasi?", "opts": ["F1", "F2", "F5", "F12"], "ans": 1, "ch": "I"}, {"q": "Quyidagilardan operatsion tizim?", "opts": ["Chrome", "Word", "Linux", "Excel"], "ans": 2, "ch": "I"}, {"q": "Android va iOS qaysi qurilmalar uchun OS?", "opts": ["Faqat noutbuk", "Mobil qurilmalar", "Printer", "Server"], "ans": 1, "ch": "I"}, {"q": "Barcha harakatlarni boshqaruvchi asosiy dastur?", "opts": ["Brauzer", "Operatsion tizim", "Antivirus", "O'yin"], "ans": 1, "ch": "I"}, {"q": "Brauzer namunasi?", "opts": ["Windows", "Edge", "Linux", "Gmail"], "ans": 1, "ch": "I"}, {"q": "Elektron pochtada faylni xatga qo'shish nima deyiladi?", "opts": ["Biriktirish", "O'chirish", "Arxivlash", "Bloklash"], "ans": 0, "ch": "I"}, {"q": "O'zini boshqa dasturga ko'rsatib kiruvchi, ma'lumot o'g'irlovchi dastur?", "opts": ["Spyware", "Brauzer", "Driver", "Antivirus"], "ans": 0, "ch": "I"}, {"q": "Fayllarni shifrlab, to'lov talab qiladigan zararli dastur?", "opts": ["Trojan", "Ransomware", "Spyware", "Adware"], "ans": 1, "ch": "I"}, {"q": "Antivirusning vazifasi?", "opts": ["Internet tezligini oshirish", "Zararli dasturlarni aniqlash va yo'q qilish", "Fayl yaratish", "Rasm chizish"], "ans": 1, "ch": "I"}, {"q": "Noma'lum fleshkani kompyuterga ulashdan oldin nima qilish kerak?", "opts": ["Darhol ochish", "Antivirus bilan tekshirish", "Formatlash shart emas", "Hech narsa"], "ans": 1, "ch": "I"}, {"q": "Kompyuter yoqilganda qurilmalarni tekshiruvchi dastur?", "opts": ["POST", "Word", "Paint", "Chrome"], "ans": 0, "ch": "I"}, {"q": "Eng kichik axborot birligi?", "opts": ["Bayt", "Bit", "KB", "MB"], "ans": 1, "ch": "I"}, {"q": "Internetdagi har bir qurilmaning noyob raqamli manzili?", "opts": ["Domen", "IP-manzil", "URL", "Hosting"], "ans": 1, "ch": "II"}, {"q": "Domen nomini IP-manzilga aylantiruvchi tizim?", "opts": ["HTTP", "DNS", "FTP", "HTML"], "ans": 1, "ch": "II"}, {"q": "Veb-sayt fayllari saqlanadigan xizmat?", "opts": ["Hosting", "Brauzer", "Antivirus", "Fayl menejeri"], "ans": 0, "ch": "II"}, {"q": "Xavfsiz ulanishni bildiruvchi protokol?", "opts": ["HTTP", "HTTPS", "FTP", "SMTP"], "ans": 1, "ch": "II"}, {"q": "HTTPS ning \"S\" harfi nimani bildiradi?", "opts": ["Speed", "Secure", "Server", "Site"], "ans": 1, "ch": "II"}, {"q": "Quyidagilardan domen nomi?", "opts": ["192.168.1.1", "google.com", "Chrome", "Gmail"], "ans": 1, "ch": "II"}, {"q": "Bulutli xizmat namunasi?", "opts": ["Google Drive", "Paint", "Notepad", "Calculator"], "ans": 0, "ch": "II"}, {"q": "Bulutli xizmatning asosiy afzalligi?", "opts": ["Faqat bitta qurilmada ishlaydi", "Istalgan joydan kirish va ulashish", "Internetsiz ishlaydi", "Hech qanday xavfsizlik"], "ans": 1, "ch": "II"}, {"q": "Vazifalarni boshqarish vositasi?", "opts": ["Trello", "Photoshop", "VLC", "Winrar"], "ans": 0, "ch": "II"}, {"q": "Versiyalarni boshqarish tizimi?", "opts": ["Git", "Excel", "Zoom", "Paint"], "ans": 0, "ch": "II"}, {"q": "GitHub nima?", "opts": ["Antivirus", "Kodlarni onlayn saqlash va hamkorlik platformasi", "Brauzer", "OS"], "ans": 1, "ch": "II"}, {"q": "Yangi repository yaratish buyrug'i?", "opts": ["git push", "git init", "git log", "git pull"], "ans": 1, "ch": "II"}, {"q": "O'zgarishlarni saqlash (fiksatsiya) buyrug'i?", "opts": ["git status", "git commit", "git clone", "git add"], "ans": 1, "ch": "II"}, {"q": "Fayllarni commit uchun tayyorlash buyrug'i?", "opts": ["git add", "git log", "git pull", "git init"], "ans": 0, "ch": "II"}, {"q": "Masofaviy repositorydan yuklab olish (nusxa) buyrug'i?", "opts": ["git clone", "git commit", "git init", "git status"], "ans": 0, "ch": "II"}, {"q": "Lokal o'zgarishlarni GitHubga yuborish?", "opts": ["git pull", "git push", "git add", "git log"], "ans": 1, "ch": "II"}, {"q": "Feyk (yolg'on) axborotni aniqlashning to'g'ri usuli?", "opts": ["Hamma narsaga ishonish", "Manbani tekshirish", "Faqat sarlavhani o'qish", "Do'stlarga yuborish"], "ans": 1, "ch": "II"}, {"q": "Internetda qoldirilgan izlar nima deyiladi?", "opts": ["Raqamli iz", "Fayl", "Cache", "Domen"], "ans": 0, "ch": "II"}, {"q": "Phishing nima?", "opts": ["Tez yozish usuli", "Aldov orqali ma'lumot o'g'irlash", "Antivirus turi", "Brauzer"], "ans": 1, "ch": "II"}, {"q": "Kuchli parol qaysi?", "opts": ["12345678", "qwerty", "Tm#7kP!9xQ", "ism va tug'ilgan yil"], "ans": 2, "ch": "II"}, {"q": "2FA nima?", "opts": ["Ikki bosqichli autentifikatsiya", "Ikki faylli arxiv", "Tez internet", "Antivirus"], "ans": 0, "ch": "II"}, {"q": "Raqamli transformatsiyaning afzalligi?", "opts": ["Sekinlik", "Tezkorlik va qulaylik", "Qog'ozbozlik", "Xarajat oshishi"], "ans": 1, "ch": "II"}, {"q": "\"Touch typing\" nima?", "opts": ["Klaviaturaga qaramay 10 barmoqda yozish", "Sensorli ekran", "Sichqoncha usuli", "Rasm chizish"], "ans": 0, "ch": "II"}, {"q": "Ma'lumotlar ilmi (ma'lumotlar bilan ishlash) qaysi yo'nalish?", "opts": ["Data Science", "DevOps", "Mobile", "Web"], "ans": 0, "ch": "II"}, {"q": "Sun'iy intellektning bir qismi, mashinani ma'lumotlardan o'rgatish?", "opts": ["Machine Learning", "Hosting", "Git", "DNS"], "ans": 0, "ch": "II"}, {"q": "Algoritm nima?", "opts": ["Rasm", "Maqsadga erishish uchun aniq va tartibli amallar ketma-ketligi", "Kompyuter qurilmasi", "Internet manzil"], "ans": 1, "ch": "III"}, {"q": "Algoritmning asosiy xossasi emas?", "opts": ["Aniqlik", "Ketma-ketlik", "Natijaviylik", "Tasodifiylik"], "ans": 3, "ch": "III"}, {"q": "Flowgorithm nima uchun ishlatiladi?", "opts": ["Rasm tahrirlash", "Algoritmlarni blok-sxema ko'rinishida yaratish", "Video montaj", "Arxivlash"], "ans": 1, "ch": "III"}, {"q": "Blok-sxemada boshlanishni bildiruvchi blok?", "opts": ["Start", "End", "Input", "Decision"], "ans": 0, "ch": "III"}, {"q": "Ma'lumot kiritish bloki?", "opts": ["Output", "Input", "Process", "End"], "ans": 1, "ch": "III"}, {"q": "Natijani ekranga chiqarish bloki?", "opts": ["Input", "Output", "Start", "Decision"], "ans": 1, "ch": "III"}, {"q": "Shartni tekshiruvchi blok?", "opts": ["Process", "Decision", "Start", "Output"], "ans": 1, "ch": "III"}, {"q": "Hisoblash/qiymat berish bloki?", "opts": ["Process (Assign)", "Start", "End", "Input"], "ans": 0, "ch": "III"}, {"q": "Butun son turi qaysi?", "opts": ["String", "Integer", "Boolean", "Real"], "ans": 1, "ch": "III"}, {"q": "Matn ma'lumot turi?", "opts": ["Integer", "Real", "String", "Boolean"], "ans": 2, "ch": "III"}, {"q": "Mantiqiy qiymat (True/False) turi?", "opts": ["Boolean", "String", "Integer", "Real"], "ans": 0, "ch": "III"}, {"q": "Kasr sonlar turi?", "opts": ["Integer", "Real", "Boolean", "String"], "ans": 1, "ch": "III"}, {"q": "O'zgaruvchi nima?", "opts": ["Qiymatni saqlovchi nomlangan joy", "Qurilma", "Fayl", "Tarmoq"], "ans": 0, "ch": "III"}, {"q": "x = 5, y = 3 bo'lsa, x + y * 2 = ?", "opts": ["16", "11", "13", "10"], "ans": 1, "ch": "III"}, {"q": "Tarkibida shart bo'lmagan, ketma-ket bajariladigan algoritm?", "opts": ["Chiziqli", "Tarmoqlanuvchi", "Takrorlanuvchi", "Rekursiv"], "ans": 0, "ch": "III"}, {"q": "Shartga qarab ikki yo'ldan biri tanlanadigan algoritm?", "opts": ["Chiziqli", "Tarmoqlanuvchi", "Takrorlanuvchi", "Oddiy"], "ans": 1, "ch": "III"}, {"q": "Bir amalni ko'p marta bajarish uchun nima ishlatiladi?", "opts": ["Sikl", "Input", "Start", "End"], "ans": 0, "ch": "III"}, {"q": "\"Teng emas\" operatori?", "opts": ["==", "!=", ">=", "<="], "ans": 1, "ch": "III"}, {"q": "Qiymatlar tengligini tekshirish operatori?", "opts": ["=", "==", "!=", "<"], "ans": 1, "ch": "III"}, {"q": "Ikkala shart ham to'g'ri bo'lishi kerak bo'lganda ishlatiladi?", "opts": ["AND", "OR", "NOT", "IF"], "ans": 0, "ch": "III"}, {"q": "Kamida bitta shart to'g'ri bo'lsa yetarli bo'lgan operator?", "opts": ["AND", "OR", "NOT", "FOR"], "ans": 1, "ch": "III"}, {"q": "Son juft ekanini tekshirish sharti?", "opts": ["n % 2 == 0", "n % 2 == 1", "n > 0", "n == 2"], "ans": 0, "ch": "III"}, {"q": "For sikli necha marta takrorlashni oldindan biladigan sikl?", "opts": ["Ha", "Yo'q", "Hech qachon", "Faqat bir marta"], "ans": 0, "ch": "III"}, {"q": "While sikli qachon to'xtaydi?", "opts": ["Shart yolg'on bo'lganda", "Shart rost bo'lganda", "Hech qachon", "Darhol"], "ans": 0, "ch": "III"}, {"q": "For i = 1 dan 5 gacha yig'indi s = s + i; boshida s = 0. Natija?", "opts": ["10", "15", "5", "20"], "ans": 1, "ch": "III"}, {"q": "Kvadrat perimetri (tomon a)?", "opts": ["a*a", "4*a", "2*a", "a+4"], "ans": 1, "ch": "III"}, {"q": "To'g'ri to'rtburchak yuzi?", "opts": ["a+b", "2*(a+b)", "a*b", "a/b"], "ans": 2, "ch": "III"}, {"q": "Sikldagi hisoblagich (counter) nima uchun kerak?", "opts": ["Takrorlanishlar sonini kuzatish", "Rasm chizish", "Fayl nomlash", "Internetga ulanish"], "ans": 0, "ch": "III"}, {"q": "Kalkulyatorda bo'lishda qaysi xatoni tekshirish shart?", "opts": ["Nolga bo'lish", "Qo'shish", "Ayirish", "Musbat son"], "ans": 0, "ch": "III"}, {"q": "Login-parol loyihasida to'g'ri kirish uchun nima solishtiriladi?", "opts": ["Kiritilgan va belgilangan login/parol", "Rasm", "Fayl hajmi", "Internet tezligi"], "ans": 0, "ch": "III"}], "open": [{"type": "fill", "q": "1 bayt necha bitga teng? (raqam bilan yozing)", "answers": ["8"], "show": "8"}, {"type": "fill", "q": "1 KB necha baytga teng? (raqam bilan yozing)", "answers": ["1024"], "show": "1024"}, {"type": "fill", "q": "Domen nomini IP-manzilga aylantiruvchi tizimning qisqartmasi nima?", "answers": ["DNS"], "show": "DNS"}, {"type": "fill", "q": "Faylni nusxalash uchun tezkor tugmalar qanday? (masalan: Ctrl+X ko'rinishida yozing)", "answers": ["Ctrl+C"], "show": "Ctrl+C"}, {"type": "fill", "q": "Git'da yangi repository yaratish buyrug'ini yozing.", "answers": ["git init"], "show": "git init"}, {"type": "fill", "q": "x = 4, y = 6 bo'lsa, x * y + 2 ifodasi nechaga teng?", "answers": ["26"], "show": "26"}, {"type": "fill", "q": "s = 0. For i = 1 dan 4 gacha: s = s + i. Sikl tugagach s nechaga teng?", "answers": ["10"], "show": "10"}, {"type": "fill", "q": "7 % 2 (7 ni 2 ga bo'lgandagi qoldiq) nechaga teng?", "answers": ["1"], "show": "1"}, {"type": "order", "q": "Ikki sonning yig'indisini hisoblovchi algoritm qadamlarini to'g'ri tartibga qo'ying.", "steps": ["Start", "Input a, b", "s = a + b", "Output s", "End"]}, {"type": "order", "q": "Loyihani GitHub'ga joylash buyruqlarini to'g'ri tartibga qo'ying.", "steps": ["git init", "git add .", "git commit -m \"birinchi\"", "git push"]}, {"type": "order", "q": "Brauzerda sayt ochilish bosqichlarini to'g'ri tartibga qo'ying.", "steps": ["Domen nomi kiritiladi", "DNS IP-manzilni topadi", "Serverga so'rov yuboriladi", "Server sahifani qaytaradi", "Brauzer sahifani ko'rsatadi"]}, {"type": "order", "q": "Axborot o'lchov birliklarini kichikdan kattaga tartiblang.", "steps": ["bit", "bayt", "KB", "MB", "GB", "TB"]}, {"type": "match", "q": "Qurilmalarni ularning turiga moslang.", "pairs": [["Klaviatura", "Kiritish qurilmasi"], ["Monitor", "Chiqarish qurilmasi"], ["SSD", "Saqlash qurilmasi"], ["Protsessor", "Ma'lumotni qayta ishlaydi"]]}, {"type": "match", "q": "Flowgorithm bloklarini vazifasiga moslang.", "pairs": [["Start", "Algoritmni boshlaydi"], ["Input", "Ma'lumot kiritadi"], ["Output", "Natijani chiqaradi"], ["Decision", "Shartni tekshiradi"]]}, {"type": "match", "q": "Tushunchalarni ma'nosiga moslang.", "pairs": [["Phishing", "Aldov orqali ma'lumot o'g'irlash"], ["Ransomware", "Fayllarni shifrlab, pul talab qiladi"], ["2FA", "Ikki bosqichli tekshiruv"], ["Antivirus", "Zararli dasturlarni topadi"]]}, {"type": "match", "q": "Fayl kengaytmasini fayl turiga moslang.", "pairs": [[".docx", "Matn hujjati"], [".jpg", "Rasm"], [".mp3", "Audio"], [".mp4", "Video"]]}]};
+const app = document.getElementById('app');
+let S = null;
+
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==='class') e.className=v; else if (k.startsWith('on')) e.addEventListener(k.slice(2),v); else if (v!==false && v!==null) e.setAttribute(k,v===true?'':v);
+  }
+  for (const c of kids.flat()) if (c!=null && c!==false) e.append(c.nodeType?c:document.createTextNode(c));
+  return e;
+}
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = (arr,n) => shuffle(arr).slice(0,n);
+const norm = s => String(s).toLowerCase().replace(/[\s+.,]/g,'');
+const fmt = x => (Math.round(x*10)/10).toString().replace('.',',');
+
+function buildItems(){
+  const byCh = ch => DATA.closed.filter(c=>c.ch===ch);
+  const closed = [].concat(pick(byCh('I'),7), pick(byCh('II'),8), pick(byCh('III'),10)).map(c=>{
+    const order = shuffle([0,1,2,3]);
+    return {type:'c', q:c.q, opts:order.map(k=>c.opts[k]), ans:order.indexOf(c.ans), chosen:null, score:0, max:3, checked:false};
+  });
+  const T = t => DATA.open.filter(o=>o.type===t);
+  const chosen = [].concat(pick(T('fill'),2), pick(T('order'),1), pick(T('match'),1));
+  const rest = DATA.open.filter(o=>!chosen.includes(o));
+  chosen.push(pick(rest,1)[0]);
+  const opens = shuffle(chosen).map(o=>{
+    const it = {type:o.type, q:o.q, score:0, max:5, checked:false};
+    if (o.type==='fill'){ it.answers=o.answers.map(norm); it.show=o.show; it.text=''; }
+    if (o.type==='order'){ it.correct=o.steps; it.pool=shuffle(o.steps); it.picked=[]; }
+    if (o.type==='match'){ it.pairs=o.pairs; it.rights=shuffle(o.pairs.map(p=>p[1])); it.sel=o.pairs.map(()=>''); }
+    return it;
+  });
+  return closed.concat(opens);
+}
+
+function startNew(){ S = {items:buildItems(), cur:0, done:false}; renderQ(); window.scrollTo(0,0); }
+
+function status(it){
+  if (it.type==='c') return it.chosen===null?'':(it.chosen===it.ans?'ok':'bad');
+  if (!it.checked) return '';
+  return it.score>=it.max?'ok':(it.score<=0?'bad':'part');
+}
+function answeredCount(){ return S.items.filter(x=>x.type==='c'?x.chosen!==null:x.checked).length; }
+
+function feedback(it){
+  if (it.type==='c') return it.chosen===it.ans
+      ? h('div',{class:'fb ok'},'✔ To\'g\'ri! +3 ball')
+      : h('div',{class:'fb bad'},'✘ Noto\'g\'ri. To\'g\'ri javob: '+'ABCD'[it.ans]+') '+it.opts[it.ans]);
+  const st = status(it);
+  const msg = st==='ok' ? '✔ To\'g\'ri! +5 ball' : st==='bad' ? '✘ Noto\'g\'ri. 0 ball' : 'Qisman to\'g\'ri: +'+fmt(it.score)+' ball';
+  return h('div',{class:'fb '+st},msg);
+}
+
+function renderQ(){
+  const it = S.items[S.cur], n = S.items.length;
+  const kids = [];
+  const label = it.type==='c' ? 'Yopiq test · 3 ball' : 'Ochiq savol · 5 ball';
+  kids.push(h('div',{class:'row spread'}, h('span',{class:'badge'},'Savol '+(S.cur+1)+' / '+n+' · '+label), h('span',{class:'muted'},'Javob berildi: '+answeredCount()+' / '+n)));
+  kids.push(h('div',{class:'bar'},h('i',{style:'width:'+(answeredCount()/n*100)+'%'})));
+  kids.push(h('div',{class:'q'},it.q));
+
+  if (it.type==='c'){
+    const locked = it.chosen!==null;
+    it.opts.forEach((o,i)=>{
+      let cls='opt'; if (locked){ if (i===it.ans) cls+=' right'; else if (i===it.chosen) cls+=' wrong'; }
+      kids.push(h('button',{class:cls,onclick:()=>{ if(locked) return; it.chosen=i; it.checked=true; it.score=i===it.ans?3:0; renderQ(); }}, h('span',{class:'k'},'ABCD'[i]), h('span',{},o)));
+    });
+    if (locked) kids.push(feedback(it));
+  }
+
+  if (it.type==='fill'){
+    kids.push(h('div',{class:'hint'},'Qisqa javob yozing va "Tekshirish" tugmasini bosing (yoki Enter).'));
+    const inp = h('input',{type:'text',autocomplete:'off',placeholder:'Javobingiz...',disabled:it.checked});
+    inp.value = it.text;
+    inp.addEventListener('input',()=>{ it.text=inp.value; });
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') checkFill(it); });
+    kids.push(inp);
+    if (!it.checked) kids.push(h('p',{},h('button',{class:'primary',onclick:()=>checkFill(it)},'Tekshirish')));
+    else { kids.push(feedback(it)); if (it.score<it.max) kids.push(h('p',{class:'muted'},'To\'g\'ri javob: '+it.show)); }
+  }
+
+  if (it.type==='order'){
+    kids.push(h('div',{class:'hint'},'Qadamlarni to\'g\'ri ketma-ketlikda ketma-ket bosing. Xato bosgan bo\'lsangiz, tanlangan qadamni bossangiz, qaytib ketadi.'));
+    const slots = h('ol',{class:'slots'});
+    it.correct.forEach((_,i)=>{
+      const p = it.picked[i];
+      let cls = p===undefined?'empty':'';
+      if (it.checked) cls = p===it.correct[i]?'ok':'bad';
+      const li = h('li',{class:cls}, h('b',{},String(i+1)), p===undefined?'(bo\'sh)':p);
+      if (p!==undefined && !it.checked) li.addEventListener('click',()=>{ it.picked.splice(i,1); renderQ(); });
+      if (p!==undefined && !it.checked) li.style.cursor='pointer';
+      slots.append(li);
+    });
+    kids.push(slots);
+    if (!it.checked){
+      kids.push(h('div',{class:'chips'}, it.pool.filter(x=>!it.picked.includes(x)).map(x=>h('button',{class:'chip',onclick:()=>{ it.picked.push(x); renderQ(); }},x))));
+      kids.push(h('div',{class:'row'},
+        h('button',{class:'primary',disabled:it.picked.length!==it.correct.length,onclick:()=>{
+          const ok = it.picked.filter((x,i)=>x===it.correct[i]).length;
+          it.score = ok/it.correct.length*5; it.checked=true; renderQ(); }},'Tekshirish'),
+        h('button',{onclick:()=>{ it.picked=[]; renderQ(); }},'Tozalash')));
+    } else {
+      kids.push(feedback(it));
+      if (it.score<it.max) kids.push(h('p',{class:'muted'},'To\'g\'ri ketma-ketlik: '+it.correct.map((x,i)=>(i+1)+') '+x).join('  →  ')));
+    }
+  }
+
+  if (it.type==='match'){
+    kids.push(h('div',{class:'hint'},'Chap tomondagi har bir tushunchaga mos javobni ro\'yxatdan tanlang va "Tekshirish" tugmasini bosing.'));
+    it.pairs.forEach((p,i)=>{
+      const sel = h('select',{disabled:it.checked}, h('option',{value:''},'— tanlang —'), it.rights.map(r=>h('option',{value:r},r)));
+      sel.value = it.sel[i];
+      sel.addEventListener('change',()=>{ it.sel[i]=sel.value; });
+      let cls='pair'; if (it.checked) cls += it.sel[i]===p[1]?' ok':' bad';
+      kids.push(h('div',{class:cls}, h('b',{},p[0]), sel, it.checked && it.sel[i]!==p[1] ? h('small',{},'To\'g\'ri javob: '+p[1]) : null));
+    });
+    if (!it.checked) kids.push(h('p',{},h('button',{class:'primary',onclick:()=>{
+      const ok = it.sel.filter((s,i)=>s===it.pairs[i][1]).length;
+      it.score = ok/it.pairs.length*5; it.checked=true; renderQ(); }},'Tekshirish')));
+    else kids.push(feedback(it));
+  }
+
+  const nextBtn = S.cur===n-1
+    ? h('button',{class:'primary',onclick:confirmFinish},'Natijani ko\'rish')
+    : h('button',{class:'primary',onclick:()=>go(1)},'Keyingi →');
+  kids.push(h('div',{class:'row spread',style:'margin-top:16px'}, h('button',{onclick:()=>go(-1),disabled:S.cur===0},'← Oldingi'), nextBtn));
+  const g = h('div',{class:'grid'}, S.items.map((x,i)=>h('button',{class:status(x)+(i===S.cur?' cur':''),onclick:()=>{S.cur=i;renderQ();}},String(i+1))));
+  app.replaceChildren(h('div',{class:'card'},kids), h('div',{class:'card'},h('div',{class:'muted',style:'margin-bottom:8px'},'Savollar (yashil — to\'g\'ri, qizil — noto\'g\'ri)'),g,h('p',{},h('button',{onclick:confirmFinish},'Testni yakunlash'))));
+}
+
+function checkFill(it){
+  if (it.checked) return;
+  if (!it.text.trim()){ return; }
+  it.score = it.answers.includes(norm(it.text)) ? 5 : 0; it.checked = true; renderQ();
+}
+function go(d){ S.cur=Math.max(0,Math.min(S.items.length-1,S.cur+d)); renderQ(); window.scrollTo(0,0); }
+function confirmFinish(){
+  const left = S.items.length-answeredCount();
+  if (left===0 || confirm('Hali '+left+' ta savolga javob berilmagan (ular 0 ball oladi). Baribir yakunlaysizmi?')) finish();
+}
+
+function finish(){
+  S.done = true;
+  const cl = S.items.filter(x=>x.type==='c'), op = S.items.filter(x=>x.type!=='c');
+  const cs = cl.reduce((a,x)=>a+x.score,0), os = op.reduce((a,x)=>a+x.score,0), total = cs+os;
+  const good = total>=PASS_SCORE;
+  const card = h('div',{class:'card'},
+    h('h2',{},'Natija'),
+    h('p',{class:'score '+(good?'pass':'fail')}, fmt(total)+' / 100 ball'),
+    h('p',{class:good?'pass':'fail'}, good ? '✔ Tabriklaymiz, o\'tdingiz! (o\'tish bali: '+PASS_SCORE+')' : 'Hali o\'tish balli ('+PASS_SCORE+') ga yetmadi. Qayta urinib ko\'ring!'),
+    h('p',{}, 'Yopiq testlar: '+cl.filter(x=>x.score>0).length+' / '+cl.length+' to\'g\'ri = '+fmt(cs)+' / 75 ball'),
+    h('p',{}, 'Ochiq savollar: '+fmt(os)+' / 25 ball'),
+    h('div',{class:'row'}, h('button',{class:'primary',onclick:startNew},'Yangi test (boshqa savollar)'), h('button',{onclick:()=>{S.done=false;S.cur=0;renderQ();}},'Javoblarni qayta ko\'rish')));
+  const rv = h('div',{class:'card'},h('h3',{},'Savollar bo\'yicha'));
+  S.items.forEach((x,i)=>{
+    const st = status(x);
+    rv.append(h('div',{class:'rev'}, h('span',{},(i+1)+'. '+x.q), h('span',{class:st==='ok'?'pass':(st==='bad'||st===''?'fail':'')}, fmt(x.score)+' / '+x.max)));
+  });
+  app.replaceChildren(card, rv);
+  window.scrollTo(0,0);
+}
+
+document.addEventListener('keydown',e=>{
+  if (!S||S.done) return;
+  const t = e.target.tagName; if (t==='INPUT'||t==='SELECT'||t==='TEXTAREA') return;
+  const it = S.items[S.cur];
+  const k = 'abcd1234'.indexOf(e.key.toLowerCase());
+  if (k>=0 && it.type==='c' && it.chosen===null){ it.chosen=k%4; it.checked=true; it.score=it.chosen===it.ans?3:0; renderQ(); }
+  else if (e.key==='ArrowRight') go(1); else if (e.key==='ArrowLeft') go(-1);
+});
+startNew();
+</script>
+</body>
+</html>
